@@ -142,6 +142,54 @@ print(quick(arr))
 '''
 Best:O(nlogn),avg:O(nlogn),worst:O(n**2),space:O(n)'''
 
+#Two-pointer technique
+#Find whether two numbers add up to a target in a sorted array.
+def pair_sum(arr,tar):
+    left=0
+    right=len(arr)-1
+    while left<right:
+        total=arr[left]+arr[right]
+        if total==tar:
+            return True
+        elif total<tar:
+            left+=1
+        else:
+            right-=1
+    return False
+print(pair_sum([1,2,3,4,5],5))
+
+#sliding window
+#Find the maximum sum of any subarray of size 3.
+def max_sum(arr,k):
+    window_sum=sum(arr[:k])
+    maximum=window_sum
+    for i in range(k,len(arr)):
+        window_sum+=arr[i]
+        window_sum-=arr[i-k]
+        maximum=max(maximum,window_sum)
+    return maximum
+arr = [2, 1, 5, 1, 3, 2]
+k = 3
+print(max_sum(arr,k)) #time:O(n),space:O(1)
+
+#Longest substring without repeating characters
+def Long_substring(s):
+    left=0
+    seen=set()
+    max_len=0
+    for right in range(len(s)):
+        while s[right] in seen:
+            seen.remove(s[left])
+            left+=1
+        seen.add(s[right])
+        max_len=max(max_len,right-left+1)
+    return max_len
+s='abcdeabc'
+print(Long_substring(s))
+
+
+
+
         
 
 
